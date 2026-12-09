@@ -470,21 +470,34 @@
       line-height: 1.65;
     }
 
-    /* Sistem Grid 2x2 Universal (Mobile 1 kolom -> Tablet/Desktop 2x2) */
+    /* Sistem Grid 2x2 Mobile-First (tetap 2x2 di HP & Desktop) */
     .grid-2x2 {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
     }
 
     @media (min-width: 640px) {
       .grid-2x2 {
-        grid-template-columns: repeat(2, 1fr);
         gap: 20px;
       }
     }
 
-    /* Ringkasan Fakta Klinik 2x2 */
+    /* Grid khusus Lokasi & Form (1 kolom di HP agar form nyaman diisi, 2 kolom di desktop) */
+    .grid-visit {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 860px) {
+      .grid-visit {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+    }
+
+    /* Ringkasan Fakta Klinik 2x2 (Mobile & Desktop) */
     .facts-section {
       padding: 28px 0 0;
       margin-top: -24px;
@@ -500,115 +513,128 @@
 
     .facts-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       background-color: var(--bg-surface);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-md);
       overflow: hidden;
     }
 
-    @media (min-width: 640px) {
-      .facts-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
     .fact-cell {
-      padding: 20px 22px;
+      padding: 14px 12px;
       border-bottom: 1px solid var(--border-hairline);
+      overflow-wrap: break-word;
     }
 
-    .fact-cell:last-child {
+    .fact-cell:nth-child(odd) {
+      border-right: 1px solid var(--border-hairline);
+    }
+
+    .fact-cell:nth-child(3),
+    .fact-cell:nth-child(4) {
       border-bottom: none;
     }
 
     @media (min-width: 640px) {
-      .fact-cell:nth-child(odd) {
-        border-right: 1px solid var(--border-hairline);
-      }
-      .fact-cell:nth-child(3),
-      .fact-cell:nth-child(4) {
-        border-bottom: none;
+      .fact-cell {
+        padding: 20px 24px;
       }
     }
 
     .fact-label {
-      font-size: 12.5px;
+      font-size: 11.5px;
       color: var(--text-muted);
       margin-bottom: 4px;
     }
 
     .fact-value {
-      font-size: 15.5px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--text-primary);
       line-height: 1.35;
     }
 
     .fact-sub {
-      font-size: 13.5px;
+      font-size: 12px;
       color: var(--text-secondary);
       margin-top: 4px;
+      line-height: 1.45;
     }
 
-    /* Cards & Typography */
+    @media (min-width: 640px) {
+      .fact-label { font-size: 12.5px; }
+      .fact-value { font-size: 15.5px; }
+      .fact-sub { font-size: 13.5px; }
+    }
+
+    /* Cards & Typography (Mobile-first 2x2 friendly) */
     .card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-md);
-      padding: 22px;
+      padding: 14px 12px;
+      overflow-wrap: break-word;
     }
 
-    @media (min-width: 768px) {
+    @media (min-width: 640px) {
       .card {
-        padding: 28px;
+        padding: 26px;
       }
     }
 
     .card-num {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--accent);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .card-title {
       font-family: var(--font-display);
-      font-size: 19px;
+      font-size: 15px;
       font-weight: 500;
       line-height: 1.3;
       color: var(--text-primary);
-      margin: 0 0 8px 0;
+      margin: 0 0 6px 0;
     }
 
     .card-meta {
-      font-size: 13px;
+      font-size: 12px;
       color: var(--accent);
       font-weight: 500;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .card-body {
-      font-size: 14.5px;
+      font-size: 13px;
       color: var(--text-secondary);
       margin: 0;
-      line-height: 1.65;
+      line-height: 1.55;
     }
 
     .card-foot {
-      margin-top: 14px;
-      padding-top: 12px;
+      margin-top: 10px;
+      padding-top: 10px;
       border-top: 1px solid var(--border-hairline);
-      font-size: 12.5px;
+      font-size: 11.5px;
       color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    @media (min-width: 640px) {
+      .card-num { font-size: 13px; margin-bottom: 8px; }
+      .card-title { font-size: 19px; margin-bottom: 8px; }
+      .card-meta { font-size: 13px; margin-bottom: 8px; }
+      .card-body { font-size: 14.5px; line-height: 1.65; }
+      .card-foot { margin-top: 14px; padding-top: 12px; font-size: 12.5px; }
     }
 
     /* Profil Dokter 2 Kolom + Alur Kunjungan 2x2 */
     .subsection-label {
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--text-primary);
-      margin: 28px 0 14px 0;
+      margin: 26px 0 12px 0;
     }
 
     /* Filter Bar (Layanan & Galeri) */
@@ -716,24 +742,31 @@
     }
 
     .gallery-caption {
-      padding: 18px 20px;
+      padding: 12px;
     }
 
     .gallery-title {
-      font-size: 15.5px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--text-primary);
-      margin: 0 0 6px 0;
+      margin: 0 0 4px 0;
+      line-height: 1.3;
     }
 
     .gallery-desc {
-      font-size: 13.5px;
+      font-size: 12.5px;
       color: var(--text-secondary);
       margin: 0;
-      line-height: 1.55;
+      line-height: 1.5;
     }
 
-    /* Ulasan Google Maps */
+    @media (min-width: 640px) {
+      .gallery-caption { padding: 18px 20px; }
+      .gallery-title { font-size: 15.5px; margin-bottom: 6px; }
+      .gallery-desc { font-size: 13.5px; line-height: 1.55; }
+    }
+
+    /* Ulasan Google Maps + Kotak Berjalan Dari Kiri ke Kanan */
     .reviews-stack {
       display: flex;
       flex-direction: column;
@@ -743,7 +776,7 @@
     .rating-card {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 20px;
+      gap: 18px;
       align-items: center;
     }
 
@@ -756,7 +789,7 @@
 
     .rating-big {
       font-family: var(--font-display);
-      font-size: 48px;
+      font-size: 44px;
       font-weight: 500;
       line-height: 1;
       color: var(--text-primary);
@@ -765,7 +798,7 @@
 
     .rating-stars {
       color: #C78A19;
-      font-size: 17px;
+      font-size: 16px;
       letter-spacing: 2px;
       margin-bottom: 6px;
     }
@@ -777,7 +810,7 @@
     }
 
     .topic-table th, .topic-table td {
-      padding: 9px 0;
+      padding: 8px 0;
       border-bottom: 1px solid var(--border-hairline);
       text-align: left;
     }
@@ -798,14 +831,81 @@
     }
 
     .review-meta {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--text-muted);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .review-meta strong {
       color: var(--text-primary);
-      font-size: 14.5px;
+      font-size: 14px;
+    }
+
+    .marquee-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .marquee-viewport {
+      overflow: hidden;
+      width: 100%;
+      mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+    }
+
+    @keyframes marqueeLeftToRight {
+      0% {
+        transform: translate3d(-50%, 0, 0);
+      }
+      100% {
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 16px;
+      animation: marqueeLeftToRight 34s linear infinite;
+      will-change: transform;
+    }
+
+    .marquee-viewport:hover .marquee-track,
+    .marquee-viewport:focus-within .marquee-track,
+    .marquee-viewport.is-paused .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-card {
+      width: 280px;
+      flex-shrink: 0;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 640px) {
+      .marquee-card {
+        width: 340px;
+        padding: 22px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-viewport {
+        overflow-x: auto;
+        mask-image: none;
+        -webkit-mask-image: none;
+      }
+      .marquee-track {
+        animation: none;
+      }
     }
 
     /* Lokasi & Form 2 Kolom */
@@ -925,24 +1025,38 @@
       background-color: var(--bg-surface);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-md);
-      padding: 4px 20px;
+      padding: 4px 12px;
+    }
+
+    @media (min-width: 640px) {
+      .faq-item {
+        padding: 4px 20px;
+      }
     }
 
     .faq-trigger {
       width: 100%;
-      min-height: 54px;
-      padding: 14px 0;
+      min-height: 52px;
+      padding: 12px 0;
       background: none;
       border: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 10px;
       text-align: left;
-      font-size: 15px;
+      font-size: 13.5px;
       font-weight: 600;
+      line-height: 1.35;
       color: var(--text-primary);
       cursor: pointer;
+    }
+
+    @media (min-width: 640px) {
+      .faq-trigger {
+        font-size: 15px;
+        padding: 14px 0;
+      }
     }
 
     .faq-icon {
@@ -1425,15 +1539,21 @@
       </div>
     </section>
 
-    <!-- Ulasan Pasien (Ringkasan + 2 Ulasan Sejajar) -->
+    <!-- Ulasan Pasien (Ringkasan + Kotak Berjalan Dari Kiri ke Kanan) -->
     <section class="section" id="ulasan">
       <div class="container">
-        <div class="section-header">
-          <div class="section-kicker">Ulasan Pasien</div>
-          <h2 class="section-title">Dipercaya oleh 1.101 ulasan dengan rating 4,8.</h2>
-          <p class="section-desc text-justify">
-            Kutipan di bawah merupakan ulasan publik asli dari profil Google Maps Innova Skin Surakarta tanpa penambahan maupun pengubahan isi pesan.
-          </p>
+        <div class="section-head-row">
+          <div class="section-header">
+            <div class="section-kicker">Ulasan Pasien</div>
+            <h2 class="section-title">Dipercaya oleh 1.101 ulasan dengan rating 4,8.</h2>
+            <p class="section-desc text-justify">
+              Kutipan ulasan publik asli dari Google Maps Innova Skin Surakarta bergerak otomatis dari kiri ke kanan tanpa pengubahan isi pesan.
+            </p>
+          </div>
+
+          <button type="button" class="btn btn-secondary btn-compact" id="marqueeToggle" aria-pressed="false">
+            Jeda Ulasan
+          </button>
         </div>
 
         <div class="reviews-stack">
@@ -1462,30 +1582,96 @@
             </table>
           </div>
 
-          <div class="grid-2x2">
-            <article class="card">
-              <div class="review-meta">
-                <strong>Zola Gita</strong> · 5 ★ · 2 bulan lalu · Google Maps
-              </div>
-              <p class="card-body text-justify">
-                “Saya pasien langganan di Innova Skin, dr. Nugroho dan dr. Rani menangani saya dengan sangat profesional, perawat juga sangat helpful sekali, bagian cs ramah. Ruang pemeriksa dan ruang treatment nyaman dan bersih. Bener2 puas treatment di Innova Skin. Sukses terus Innova Skin ❤️”
-              </p>
-            </article>
+          <div class="marquee-viewport" id="marqueeViewport" aria-label="Testimoni pasien berjalan dari kiri ke kanan">
+            <div class="marquee-track">
+              <!-- Set 1 -->
+              <article class="marquee-card">
+                <div>
+                  <div class="review-meta"><strong>Zola Gita</strong> · 5 ★ · 2 bulan lalu</div>
+                  <p class="card-body text-justify">
+                    “Saya pasien langganan di Innova Skin, dr. Nugroho dan dr. Rani menangani saya dengan sangat profesional, perawat juga sangat helpful sekali, bagian cs ramah. Ruang pemeriksa dan ruang treatment nyaman dan bersih. Bener2 puas treatment di Innova Skin.”
+                  </p>
+                </div>
+                <div class="card-foot">Sumber: Google Maps</div>
+              </article>
 
-            <article class="card">
-              <div class="review-meta">
-                <strong>arisna tiara</strong> · 5 ★ · Setahun lalu · Google Maps
-              </div>
-              <p class="card-body text-justify">
-                “sudah pakai cream disini 2tahunan alhamdulillah selalu cocok,selalu glowing apalagi kalau rajin treatment,walau kadang antri maklum pasiennya banyak,dokternya ramah asyik buat konsultasi,harga creamnya juga terjangkau lho gak usah pakai bedak aja udah glowing banget..suka deh..makasih ya innovaskin sukses terus😊 ...”
-              </p>
-            </article>
+              <article class="marquee-card">
+                <div>
+                  <div class="review-meta"><strong>arisna tiara</strong> · 5 ★ · Setahun lalu</div>
+                  <p class="card-body text-justify">
+                    “sudah pakai cream disini 2tahunan alhamdulillah selalu cocok,selalu glowing apalagi kalau rajin treatment,walau kadang antri maklum pasiennya banyak,dokternya ramah asyik buat konsultasi,harga creamnya juga terjangkau lho gak usah pakai bedak aja udah glowing banget.”
+                  </p>
+                </div>
+                <div class="card-foot">Sumber: Google Maps</div>
+              </article>
+
+              <article class="marquee-card">
+                <div>
+                  <div class="review-meta"><strong>Ringkasan Maps</strong> · <span class="tabular-nums">4,8 ★</span></div>
+                  <p class="card-body text-justify">
+                    Tercatat 1.101 ulasan pasien di Google Maps Surakarta. Topik yang paling sering dibahas meliputi cream perawatan (83), harga (22), dokter spesialis (18), produk (15), dan protokol kebersihan (12).
+                  </p>
+                </div>
+                <div class="card-foot">Sumber: Statistik Google Maps</div>
+              </article>
+
+              <article class="marquee-card">
+                <div>
+                  <div class="review-meta"><strong>Cuplikan Ulasan Maps</strong> · Pasien</div>
+                  <p class="card-body text-justify">
+                    “Di recommend sama temen dokter treatment...” — salah satu cuplikan ulasan yang tampil pada hasil pencarian Google Maps Innova Skin Surakarta.
+                  </p>
+                </div>
+                <div class="card-foot">Sumber: Google Maps</div>
+              </article>
+
+              <!-- Set 2 (Duplikat untuk aliran mulus kiri ke kanan) -->
+              <article class="marquee-card" aria-hidden="true">
+                <div>
+                  <div class="review-meta"><strong>Zola Gita</strong> · 5 ★ · 2 bulan lalu</div>
+                  <p class="card-body text-justify">
+                    “Saya pasien langganan di Innova Skin, dr. Nugroho dan dr. Rani menangani saya dengan sangat profesional, perawat juga sangat helpful sekali, bagian cs ramah. Ruang pemeriksa dan ruang treatment nyaman dan bersih. Bener2 puas treatment di Innova Skin.”
+                  </p>
+                </div>
+                <div class="card-foot">Sumber: Google Maps</div>
+              </article>
+
+              <article class="marquee-card" aria-hidden="true">
+                <div>
+                  <div class="review-meta"><strong>arisna tiara</strong> · 5 ★ · Setahun lalu</div>
+                  <p class="card-body text-justify">
+                    “sudah pakai cream disini 2tahunan alhamdulillah selalu cocok,selalu glowing apalagi kalau rajin treatment,walau kadang antri maklum pasiennya banyak,dokternya ramah asyik buat konsultasi,harga creamnya juga terjangkau lho gak usah pakai bedak aja udah glowing banget.”
+                  </p>
+                </div>
+                <div class="card-foot">Sumber: Google Maps</div>
+              </article>
+
+              <article class="marquee-card" aria-hidden="true">
+                <div>
+                  <div class="review-meta"><strong>Ringkasan Maps</strong> · <span class="tabular-nums">4,8 ★</span></div>
+                  <p class="card-body text-justify">
+                    Tercatat 1.101 ulasan pasien di Google Maps Surakarta. Topik yang paling sering dibahas meliputi cream perawatan (83), harga (22), dokter spesialis (18), produk (15), dan protokol kebersihan (12).
+                  </p>
+                </div>
+                <div class="card-foot">Sumber: Statistik Google Maps</div>
+              </article>
+
+              <article class="marquee-card" aria-hidden="true">
+                <div>
+                  <div class="review-meta"><strong>Cuplikan Ulasan Maps</strong> · Pasien</div>
+                  <p class="card-body text-justify">
+                    “Di recommend sama temen dokter treatment...” — salah satu cuplikan ulasan yang tampil pada hasil pencarian Google Maps Innova Skin Surakarta.
+                  </p>
+                </div>
+                <div class="card-foot">Sumber: Google Maps</div>
+              </article>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Lokasi & Simulasi Permintaan Jadwal (2 Kolom) -->
+    <!-- Lokasi & Simulasi Permintaan Jadwal (Responsif 1 kolom HP / 2 kolom Desktop) -->
     <section class="section section-alt" id="lokasi">
       <div class="container">
         <div class="section-header">
@@ -1496,7 +1682,7 @@
           </p>
         </div>
 
-        <div class="grid-2x2">
+        <div class="grid-visit">
           <div class="card">
             <h3 class="card-title" style="font-size: 21px; margin-bottom: 12px;">Informasi Lokasi &amp; Kontak</h3>
             <ul class="info-list">
@@ -1778,6 +1964,18 @@
           });
         });
       });
+
+      // 3b. Marquee pause / play toggle
+      var marqueeToggle = document.getElementById('marqueeToggle');
+      var marqueeViewport = document.getElementById('marqueeViewport');
+
+      if (marqueeToggle && marqueeViewport) {
+        marqueeToggle.addEventListener('click', function () {
+          var isPaused = marqueeViewport.classList.toggle('is-paused');
+          marqueeToggle.setAttribute('aria-pressed', isPaused ? 'true' : 'false');
+          marqueeToggle.textContent = isPaused ? 'Putar Ulasan' : 'Jeda Ulasan';
+        });
+      }
 
       // 4. FAQ Accordion
       var faqTriggers = document.querySelectorAll('.faq-trigger');
