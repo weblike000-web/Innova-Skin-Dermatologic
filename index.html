@@ -693,8 +693,77 @@
     }
 
     .service-card[hidden],
+    .catalog-card[hidden],
     .gallery-card[hidden] {
       display: none;
+    }
+
+    /* Katalog Pelayanan & Produk 2x2 */
+    .catalog-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .catalog-card {
+        padding: 20px;
+        gap: 14px;
+      }
+    }
+
+    .catalog-thumb {
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background-color: var(--bg-stone);
+      margin-bottom: 10px;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .catalog-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .catalog-thumb-contain img {
+      object-fit: contain;
+      background-color: #2A1D13;
+    }
+
+    .catalog-price-row {
+      padding-top: 8px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .catalog-price-row {
+        font-size: 13px;
+        margin-bottom: 10px;
+      }
+    }
+
+    .catalog-wa-btn {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 10px;
+      font-size: 12px;
+      gap: 6px;
+    }
+
+    @media (min-width: 640px) {
+      .catalog-wa-btn {
+        min-height: 42px;
+        padding: 10px 14px;
+        font-size: 13.5px;
+      }
     }
 
     /* Galeri Foto Klinik 2x2 */
@@ -1244,13 +1313,13 @@
       <nav class="main-nav" aria-label="Navigasi utama">
         <a href="#profil" class="nav-link">Dokter</a>
         <a href="#layanan" class="nav-link">Layanan</a>
+        <a href="#katalog" class="nav-link">Katalog</a>
         <a href="#galeri" class="nav-link">Galeri</a>
-        <a href="#ulasan" class="nav-link">Ulasan</a>
         <a href="#lokasi" class="nav-link">Lokasi</a>
       </nav>
 
       <div class="header-action-zone">
-        <a href="#konsultasi" class="btn btn-primary btn-compact">Buat Jadwal</a>
+        <a href="https://wa.me/6281575182682?text=Halo%20Innova%20Skin%20Solo%2C%20saya%20ingin%20booking%20jadwal%20konsultasi%20atau%20menanyakan%20antrian." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-compact">Booking WA</a>
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Buka menu navigasi">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="4" y1="7" x2="20" y2="7"></line>
@@ -1264,7 +1333,8 @@
     <div class="mobile-drawer" id="mobileDrawer">
       <nav class="mobile-drawer-links" aria-label="Navigasi seluler">
         <a href="#profil">Dokter &amp; Alur Kunjungan</a>
-        <a href="#layanan">Layanan &amp; Apotek</a>
+        <a href="#layanan">Layanan &amp; Fasilitas</a>
+        <a href="#katalog">Katalog Pelayanan &amp; Produk</a>
         <a href="#galeri">Galeri Foto Klinik</a>
         <a href="#ulasan">Ulasan Pasien</a>
         <a href="#lokasi">Lokasi &amp; Jadwal</a>
@@ -1303,9 +1373,9 @@
 
           <div class="hero-actions">
             <a href="https://wa.me/6281575182682?text=Halo%20Innova%20Skin%20Solo%2C%20saya%20ingin%20menanyakan%20jadwal%20konsultasi%20dokter%20dan%20informasi%20antrian." target="_blank" rel="noopener noreferrer" class="btn btn-hero-light">
-              Hubungi 0815-7518-2682
+              Hubungi &amp; Booking via WA
             </a>
-            <a href="#galeri" class="btn btn-hero-outline">Lihat Galeri Klinik</a>
+            <a href="#katalog" class="btn btn-hero-outline">Lihat Katalog Layanan &amp; Produk</a>
           </div>
         </div>
       </div>
@@ -1473,8 +1543,191 @@
       </div>
     </section>
 
+    <!-- Katalog Pelayanan & Produk (2x2 + Filter + Direct WhatsApp) -->
+    <section class="section section-alt" id="katalog">
+      <div class="container">
+        <div class="section-head-row">
+          <div class="section-header">
+            <div class="section-kicker">Katalog Pelayanan &amp; Produk</div>
+            <h2 class="section-title">Pilihan tindakan klinik dan produk Apotek Innova.</h2>
+            <p class="section-desc text-justify">
+              Daftar berikut disusun berdasarkan dokumentasi resmi klinik dan ulasan pasien. Klik tombol pada setiap item untuk langsung menanyakan tarif, stok, atau booking jadwal via WhatsApp.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter katalog pelayanan dan produk">
+            <button type="button" class="filter-btn is-active" data-catalog-filter="semua" role="tab" aria-selected="true">Semua</button>
+            <button type="button" class="filter-btn" data-catalog-filter="pelayanan" role="tab" aria-selected="false">Pelayanan Klinik</button>
+            <button type="button" class="filter-btn" data-catalog-filter="produk" role="tab" aria-selected="false">Produk Apotek</button>
+          </div>
+        </div>
+
+        <div class="grid-2x2" id="catalogGrid">
+          <!-- Pelayanan 1 -->
+          <article class="card catalog-card" data-catalog-cat="pelayanan">
+            <div>
+              <div class="catalog-thumb">
+                <img src="src/assets/gallery/loket_pendaftaran.jpg" alt="Loket pendaftaran konsultasi dokter spesialis Innova Skin" referrerpolicy="no-referrer" />
+              </div>
+              <div class="card-meta">Pelayanan Klinik · Konsultasi</div>
+              <h3 class="card-title">Konsultasi Dokter Spesialis Kulit</h3>
+              <p class="card-body text-justify">
+                Pemeriksaan langsung bersama Dr. dr. Nugrohoaji D, SpKK(K) atau dr. Rani untuk keluhan kulit medis maupun estetika.
+              </p>
+            </div>
+            <div>
+              <div class="catalog-price-row">Tarif: Konfirmasi admin via WA</div>
+              <a href="https://wa.me/6281575182682?text=Halo%20Innova%20Skin%20Solo%2C%20saya%20ingin%20booking%20Konsultasi%20Dokter%20Spesialis%20Kulit%20dan%20tanya%20jadwal%20praktik." target="_blank" rel="noopener noreferrer" class="btn btn-primary catalog-wa-btn">
+                Booking via WA
+              </a>
+            </div>
+          </article>
+
+          <!-- Pelayanan 2 -->
+          <article class="card catalog-card" data-catalog-cat="pelayanan">
+            <div>
+              <div class="catalog-thumb catalog-thumb-contain">
+                <img src="src/assets/gallery/produk_innova_skin.jpg" alt="Kemasan Peeling Treatment klinis Innova Skin" referrerpolicy="no-referrer" />
+              </div>
+              <div class="card-meta">Pelayanan Klinik · Tindakan</div>
+              <h3 class="card-title">Peeling Treatment Klinis</h3>
+              <p class="card-body text-justify">
+                Prosedur peeling wajah klinis (terverifikasi dari kemasan Peeling Treatment resmi klinik) sesuai evaluasi dokter.
+              </p>
+            </div>
+            <div>
+              <div class="catalog-price-row">Tarif: Konfirmasi admin via WA</div>
+              <a href="https://wa.me/6281575182682?text=Halo%20Innova%20Skin%20Solo%2C%20saya%20ingin%20tanya%20jadwal%20dan%20tarif%20Peeling%20Treatment%20Klinis." target="_blank" rel="noopener noreferrer" class="btn btn-primary catalog-wa-btn">
+                Booking via WA
+              </a>
+            </div>
+          </article>
+
+          <!-- Pelayanan 3 -->
+          <article class="card catalog-card" data-catalog-cat="pelayanan">
+            <div>
+              <div class="catalog-thumb">
+                <img src="src/assets/images/hero_facial_treatment_bg_1796787080279.jpg" alt="Ilustrasi tindakan perawatan wajah di ruang treatment" referrerpolicy="no-referrer" />
+              </div>
+              <div class="card-meta">Pelayanan Klinik · Treatment</div>
+              <h3 class="card-title">Perawatan Wajah Klinis</h3>
+              <p class="card-body text-justify">
+                Layanan perawatan wajah rutin di ruang treatment yang bersih dan nyaman didampingi tim perawat klinik.
+              </p>
+            </div>
+            <div>
+              <div class="catalog-price-row">Tarif: Konfirmasi admin via WA</div>
+              <a href="https://wa.me/6281575182682?text=Halo%20Innova%20Skin%20Solo%2C%20saya%20ingin%20booking%20Perawatan%20Wajah%20Klinis%20dan%20cek%20ketersediaan%20ruang%20treatment." target="_blank" rel="noopener noreferrer" class="btn btn-primary catalog-wa-btn">
+                Booking via WA
+              </a>
+            </div>
+          </article>
+
+          <!-- Pelayanan 4 -->
+          <article class="card catalog-card" data-catalog-cat="pelayanan">
+            <div>
+              <div class="catalog-thumb">
+                <img src="src/assets/gallery/apotek_innova.jpg" alt="Papan Apotek Innova untuk kontrol dan penebusan resep" referrerpolicy="no-referrer" />
+              </div>
+              <div class="card-meta">Pelayanan Klinik · Kontrol</div>
+              <h3 class="card-title">Kontrol &amp; Penyesuaian Resep</h3>
+              <p class="card-body text-justify">
+                Evaluasi perkembangan perawatan kulit sekaligus penebusan ulang produk yang diresepkan melalui Apotek Innova.
+              </p>
+            </div>
+            <div>
+              <div class="catalog-price-row">Tarif: Konfirmasi admin via WA</div>
+              <a href="https://wa.me/6281575182682?text=Halo%20Innova%20Skin%20Solo%2C%20saya%20ingin%20jadwal%20Kontrol%20dan%20Penyesuaian%20Resep%20di%20Apotek%20Innova." target="_blank" rel="noopener noreferrer" class="btn btn-primary catalog-wa-btn">
+                Booking via WA
+              </a>
+            </div>
+          </article>
+
+          <!-- Produk 1 -->
+          <article class="card catalog-card" data-catalog-cat="produk">
+            <div>
+              <div class="catalog-thumb catalog-thumb-contain">
+                <img src="src/assets/gallery/produk_innova_skin.jpg" alt="Pot krim perawatan harian berlabel Innova Skin" referrerpolicy="no-referrer" />
+              </div>
+              <div class="card-meta">Produk Apotek · Perawatan Harian</div>
+              <h3 class="card-title">Krim Perawatan Innova Skin</h3>
+              <p class="card-body text-justify">
+                Rangkaian pot krim perawatan harian berlabel Innova Skin yang diresepkan sesuai kondisi kulit pasien.
+              </p>
+            </div>
+            <div>
+              <div class="catalog-price-row">Harga: Konfirmasi admin via WA</div>
+              <a href="https://wa.me/6281575182682?text=Halo%20Innova%20Skin%20Solo%2C%20saya%20ingin%20menanyakan%20informasi%20dan%20ketersediaan%20Krim%20Perawatan%20Innova%20Skin." target="_blank" rel="noopener noreferrer" class="btn btn-primary catalog-wa-btn">
+                Tanya via WA
+              </a>
+            </div>
+          </article>
+
+          <!-- Produk 2 -->
+          <article class="card catalog-card" data-catalog-cat="produk">
+            <div>
+              <div class="catalog-thumb catalog-thumb-contain">
+                <img src="src/assets/gallery/produk_innova_skin.jpg" alt="Botol facial cleanser dan pembersih wajah Innova Skin" referrerpolicy="no-referrer" />
+              </div>
+              <div class="card-meta">Produk Apotek · Pembersih</div>
+              <h3 class="card-title">Facial Cleanser &amp; Dasar</h3>
+              <p class="card-body text-justify">
+                Pembersih wajah botolan berlabel Innova Skin untuk membantu menjaga kebersihan kulit sehari-hari.
+              </p>
+            </div>
+            <div>
+              <div class="catalog-price-row">Harga: Konfirmasi admin via WA</div>
+              <a href="https://wa.me/6281575182682?text=Halo%20Innova%20Skin%20Solo%2C%20saya%20ingin%20menanyakan%20produk%20Facial%20Cleanser%20Innova%20Skin%20di%20Apotek%20Innova." target="_blank" rel="noopener noreferrer" class="btn btn-primary catalog-wa-btn">
+                Tanya via WA
+              </a>
+            </div>
+          </article>
+
+          <!-- Produk 3 -->
+          <article class="card catalog-card" data-catalog-cat="produk">
+            <div>
+              <div class="catalog-thumb catalog-thumb-contain">
+                <img src="src/assets/gallery/produk_innova_skin.jpg" alt="Paket perawatan lengkap tas Innova Skin" referrerpolicy="no-referrer" />
+              </div>
+              <div class="card-meta">Produk Apotek · Paket</div>
+              <h3 class="card-title">Paket Perawatan &amp; Peeling</h3>
+              <p class="card-body text-justify">
+                Set perawatan lengkap dalam tas Innova Skin berisi cleanser, pot krim, handuk, dan kemasan Peeling Treatment.
+              </p>
+            </div>
+            <div>
+              <div class="catalog-price-row">Harga: Konfirmasi admin via WA</div>
+              <a href="https://wa.me/6281575182682?text=Halo%20Innova%20Skin%20Solo%2C%20saya%20ingin%20menanyakan%20Paket%20Perawatan%20dan%20Peeling%20Innova%20Skin." target="_blank" rel="noopener noreferrer" class="btn btn-primary catalog-wa-btn">
+                Tanya via WA
+              </a>
+            </div>
+          </article>
+
+          <!-- Produk 4 -->
+          <article class="card catalog-card" data-catalog-cat="produk">
+            <div>
+              <div class="catalog-thumb">
+                <img src="src/assets/gallery/ruang_tunggu_innova.jpg" alt="Banner informasi Neostrata Vitamin C Serum di ruang tunggu Innova Skin" referrerpolicy="no-referrer" />
+              </div>
+              <div class="card-meta">Produk Apotek · Serum</div>
+              <h3 class="card-title">Neostrata Vitamin C Serum</h3>
+              <p class="card-body text-justify">
+                Lini serum Vitamin C yang tampil pada display informasi resmi di ruang tunggu klinik Innova Skin Solo.
+              </p>
+            </div>
+            <div>
+              <div class="catalog-price-row">Harga: Konfirmasi admin via WA</div>
+              <a href="https://wa.me/6281575182682?text=Halo%20Innova%20Skin%20Solo%2C%20saya%20ingin%20menanyakan%20ketersediaan%20dan%20harga%20Neostrata%20Vitamin%20C%20Serum." target="_blank" rel="noopener noreferrer" class="btn btn-primary catalog-wa-btn">
+                Tanya via WA
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Menu Galeri Gambar dari Foto yang Diupload (2x2 + Filter + Lightbox) -->
-    <section class="section section-alt" id="galeri">
+    <section class="section" id="galeri">
       <div class="container">
         <div class="section-head-row">
           <div class="section-header">
@@ -1537,7 +1790,7 @@
     </section>
 
     <!-- Ulasan Pasien (Ringkasan + Kotak Berjalan Dari Kiri ke Kanan) -->
-    <section class="section" id="ulasan">
+    <section class="section section-alt" id="ulasan">
       <div class="container">
         <div class="section-head-row">
           <div class="section-header">
@@ -1669,7 +1922,7 @@
     </section>
 
     <!-- Lokasi & Simulasi Permintaan Jadwal (Responsif 1 kolom HP / 2 kolom Desktop) -->
-    <section class="section section-alt" id="lokasi">
+    <section class="section" id="lokasi">
       <div class="container">
         <div class="section-header">
           <div class="section-kicker">Lokasi &amp; Kunjungan</div>
@@ -1721,6 +1974,9 @@
             </div>
 
             <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;">
+              <a href="https://wa.me/6281575182682?text=Halo%20Innova%20Skin%20Solo%2C%20saya%20ingin%20menanyakan%20jadwal%20praktik%20dan%20booking%20kunjungan." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-compact">
+                Booking via WhatsApp
+              </a>
               <a href="https://www.google.com/maps/search/?api=1&query=Innova+Skin+Dermatologic+Aesthetic+Skin+Care+Jl.+K.H.+Samanhudi+No.78+Surakarta" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-compact">
                 Buka Google Maps
               </a>
@@ -1731,9 +1987,9 @@
           </div>
 
           <div class="card" id="konsultasi">
-            <h3 class="card-title" style="font-size: 21px; margin-bottom: 6px;">Kirim Pertanyaan Jadwal</h3>
+            <h3 class="card-title" style="font-size: 21px; margin-bottom: 6px;">Booking Jadwal &amp; Tanya Produk</h3>
             <p class="card-body text-justify" style="margin-bottom: 18px;">
-              Isi formulir singkat ini untuk menyusun pesan pertanyaan jadwal yang siap diteruskan melalui WhatsApp atau telepon klinik.
+              Isi data singkat di bawah ini, lalu tekan tombol WhatsApp untuk terhubung langsung dengan admin klinik Innova Skin.
             </p>
 
             <form id="bookingForm" novalidate>
@@ -1751,12 +2007,14 @@
                 </div>
 
                 <div>
-                  <label class="field-label" for="visitPurpose">Keperluan</label>
+                  <label class="field-label" for="visitPurpose">Keperluan / Katalog Pilihan</label>
                   <select class="field-select" id="visitPurpose" name="visitPurpose" required>
                     <option value="">Pilih keperluan kunjungan...</option>
-                    <option value="Konsultasi Dokter Spesialis Kulit">Konsultasi Dokter Spesialis Kulit</option>
-                    <option value="Kontrol & Tebus Krim Apotek Innova">Kontrol &amp; Tebus Produk Apotek Innova</option>
-                    <option value="Tanya Jadwal & Antrian Treatment">Informasi Jadwal &amp; Antrian Treatment</option>
+                    <option value="Booking Konsultasi Dokter Spesialis Kulit">Booking Konsultasi Dokter Spesialis Kulit</option>
+                    <option value="Booking Peeling Treatment Klinis">Booking Peeling Treatment Klinis</option>
+                    <option value="Booking Perawatan Wajah Klinis">Booking Perawatan Wajah Klinis</option>
+                    <option value="Kontrol & Tebus Produk Apotek Innova">Kontrol &amp; Tebus Produk Apotek Innova</option>
+                    <option value="Tanya Stok/Harga Produk Perawatan">Tanya Stok &amp; Harga Produk Perawatan</option>
                   </select>
                 </div>
 
@@ -1767,12 +2025,15 @@
 
                 <div>
                   <label class="field-label" for="patientNote">Catatan (Opsional)</label>
-                  <textarea class="field-textarea" id="patientNote" name="patientNote" placeholder="Contoh: Ingin konsultasi dengan dr. Nugroho atau dr. Rani."></textarea>
+                  <textarea class="field-textarea" id="patientNote" name="patientNote" placeholder="Contoh: Ingin konsultasi dengan dr. Nugroho / tanya Neostrata Serum."></textarea>
                 </div>
 
-                <div>
-                  <button type="submit" class="btn btn-primary" style="width: 100%;">
-                    Siapkan Pesan Kunjungan
+                <div style="display: grid; gap: 10px;">
+                  <a id="directWaSubmit" href="https://wa.me/6281575182682?text=Halo%20Innova%20Skin%20Solo%2C%20saya%20ingin%20booking%20jadwal%20atau%20menanyakan%20layanan%20%26%20produk%20klinik." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;">
+                    Booking Langsung via WhatsApp
+                  </a>
+                  <button type="submit" class="btn btn-secondary" style="width: 100%;">
+                    Cek &amp; Pratinjau Format Pesan
                   </button>
                 </div>
               </div>
@@ -1785,7 +2046,7 @@
     </section>
 
     <!-- FAQ (2x2) -->
-    <section class="section" id="faq">
+    <section class="section section-alt" id="faq">
       <div class="container">
         <div class="section-header">
           <div class="section-kicker">Pertanyaan Umum</div>
@@ -1847,7 +2108,7 @@
         <div>
           <div class="footer-brand">Innova Skin Dermatologic &amp; Aesthetic</div>
           <p class="text-justify" style="margin: 0; max-width: 40ch;">
-            Jl. K.H. Samanhudi No. 78, Purwosari, Kec. Laweyan, Kota Surakarta, Jawa Tengah 57154 · Telp: 0815-7518-2682
+            Jl. K.H. Samanhudi No. 78, Purwosari, Kec. Laweyan, Kota Surakarta, Jawa Tengah 57154 · WhatsApp &amp; Telp: <a href="https://wa.me/6281575182682?text=Halo%20Innova%20Skin%20Solo%2C%20saya%20ingin%20bertanya%20mengenai%20layanan%20klinik." target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 600; text-decoration: underline;" class="tabular-nums">0815-7518-2682</a>
           </p>
         </div>
 
@@ -1855,9 +2116,10 @@
           <strong style="display: block; color: var(--text-primary); margin-bottom: 10px;">Navigasi</strong>
           <div class="footer-links">
             <a href="#profil">Dokter &amp; Alur</a>
-            <a href="#layanan">Layanan &amp; Apotek</a>
+            <a href="#layanan">Layanan &amp; Fasilitas</a>
+            <a href="#katalog">Katalog Pelayanan &amp; Produk</a>
             <a href="#galeri">Galeri Foto</a>
-            <a href="#lokasi">Lokasi &amp; Jadwal</a>
+            <a href="#lokasi">Lokasi &amp; Booking WA</a>
           </div>
         </div>
 
@@ -1962,6 +2224,27 @@
         });
       });
 
+      // 3a. Catalog filter (2x2 pelayanan & produk)
+      var catalogButtons = document.querySelectorAll('[data-catalog-filter]');
+      var catalogCards = document.querySelectorAll('.catalog-card');
+
+      catalogButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var selected = btn.getAttribute('data-catalog-filter');
+
+          catalogButtons.forEach(function (item) {
+            var active = item === btn;
+            item.classList.toggle('is-active', active);
+            item.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+
+          catalogCards.forEach(function (card) {
+            var cat = card.getAttribute('data-catalog-cat');
+            card.hidden = !(selected === 'semua' || cat === selected);
+          });
+        });
+      });
+
       // 3b. Marquee pause / play toggle
       var marqueeToggle = document.getElementById('marqueeToggle');
       var marqueeViewport = document.getElementById('marqueeViewport');
@@ -2040,25 +2323,68 @@
         }
       });
 
-      // 6. Booking Simulation Form
+      // 6. Booking Form & Live Direct WhatsApp Link Builder
       var bookingForm = document.getElementById('bookingForm');
       var formFeedback = document.getElementById('formFeedback');
+      var directWaSubmit = document.getElementById('directWaSubmit');
+      var patientNameInput = document.getElementById('patientName');
+      var patientPhoneInput = document.getElementById('patientPhone');
+      var visitPurposeInput = document.getElementById('visitPurpose');
+      var preferredDayInput = document.getElementById('preferredDay');
+      var patientNoteInput = document.getElementById('patientNote');
+
+      function buildWhatsAppUrl() {
+        var name = patientNameInput ? patientNameInput.value.trim() : '';
+        var phone = patientPhoneInput ? patientPhoneInput.value.trim() : '';
+        var purpose = visitPurposeInput ? visitPurposeInput.value : '';
+        var preferredDay = preferredDayInput ? preferredDayInput.value.trim() : '';
+        var note = patientNoteInput ? patientNoteInput.value.trim() : '';
+
+        var parts = ['Halo Innova Skin Solo,'];
+        if (name || phone) {
+          parts.push('Saya ' + (name || 'Calon Pasien') + (phone ? ' (' + phone + ')' : '') + ' ingin menghubungi admin klinik:');
+        } else {
+          parts.push('Saya ingin melakukan booking jadwal atau menanyakan layanan & produk klinik:');
+        }
+        if (purpose) {
+          parts.push('- Keperluan: ' + purpose);
+        }
+        if (preferredDay) {
+          parts.push('- Rencana waktu: ' + preferredDay);
+        }
+        if (note) {
+          parts.push('- Catatan: ' + note);
+        }
+
+        return 'https://wa.me/6281575182682?text=' + encodeURIComponent(parts.join('\n'));
+      }
+
+      function syncDirectWaHref() {
+        if (directWaSubmit) {
+          directWaSubmit.href = buildWhatsAppUrl();
+        }
+      }
+
+      [patientNameInput, patientPhoneInput, visitPurposeInput, preferredDayInput, patientNoteInput].forEach(function (el) {
+        if (el) {
+          el.addEventListener('input', syncDirectWaHref);
+          el.addEventListener('change', syncDirectWaHref);
+        }
+      });
+      syncDirectWaHref();
 
       if (bookingForm && formFeedback) {
         bookingForm.addEventListener('submit', function (e) {
           e.preventDefault();
 
-          var name = document.getElementById('patientName').value.trim();
-          var phone = document.getElementById('patientPhone').value.trim();
-          var purpose = document.getElementById('visitPurpose').value;
-          var preferredDay = document.getElementById('preferredDay').value.trim();
-          var note = document.getElementById('patientNote').value.trim();
-
+          var name = patientNameInput ? patientNameInput.value.trim() : '';
+          var phone = patientPhoneInput ? patientPhoneInput.value.trim() : '';
+          var purpose = visitPurposeInput ? visitPurposeInput.value : '';
           var digitsOnly = phone.replace(/\D/g, '');
 
           if (!name || name.length < 2) {
             formFeedback.className = 'form-feedback is-error';
-            formFeedback.textContent = 'Mohon isi nama pasien terlebih dahulu.';
+            formFeedback.textContent = 'Mohon isi nama pasien terlebih dahulu untuk pratinjau pesan.';
             return;
           }
 
@@ -2070,24 +2396,12 @@
 
           if (!purpose) {
             formFeedback.className = 'form-feedback is-error';
-            formFeedback.textContent = 'Mohon pilih keperluan kunjungan Anda.';
+            formFeedback.textContent = 'Mohon pilih keperluan kunjungan atau produk Anda.';
             return;
           }
 
-          var messageParts = [
-            'Halo Innova Skin Solo,',
-            'Saya ' + name + ' (' + phone + ') ingin menanyakan jadwal kunjungan:',
-            '- Keperluan: ' + purpose
-          ];
-          if (preferredDay) {
-            messageParts.push('- Rencana waktu: ' + preferredDay);
-          }
-          if (note) {
-            messageParts.push('- Catatan: ' + note);
-          }
-
-          var fullMessage = messageParts.join('\n');
-          var waHref = 'https://wa.me/6281575182682?text=' + encodeURIComponent(fullMessage);
+          var waHref = buildWhatsAppUrl();
+          syncDirectWaHref();
 
           formFeedback.className = 'form-feedback is-success';
           formFeedback.innerHTML = '';
@@ -2095,12 +2409,12 @@
           var titleEl = document.createElement('strong');
           titleEl.style.display = 'block';
           titleEl.style.marginBottom = '6px';
-          titleEl.textContent = 'Pesan kunjungan siap dikirim (simulasi demo).';
+          titleEl.textContent = 'Format pesan WhatsApp sudah siap.';
           formFeedback.appendChild(titleEl);
 
           var summaryEl = document.createElement('p');
           summaryEl.style.margin = '0 0 12px 0';
-          summaryEl.textContent = 'Pesan untuk ' + purpose + ' atas nama ' + name + ' siap diteruskan ke 0815-7518-2682.';
+          summaryEl.textContent = 'Keperluan "' + purpose + '" atas nama ' + name + ' siap dikirim langsung ke 0815-7518-2682.';
           formFeedback.appendChild(summaryEl);
 
           var actionRow = document.createElement('div');
@@ -2113,7 +2427,7 @@
           waLink.target = '_blank';
           waLink.rel = 'noopener noreferrer';
           waLink.className = 'btn btn-primary btn-compact';
-          waLink.textContent = 'Kirim via WhatsApp';
+          waLink.textContent = 'Kirim Sekarang ke WhatsApp';
           actionRow.appendChild(waLink);
 
           var telLink = document.createElement('a');
