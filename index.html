@@ -1280,7 +1280,7 @@
     <!-- Hero dengan Latar Belakang Facial Skincare / Perawatan -->
     <section class="hero">
       <img
-        src="/src/assets/images/hero_facial_treatment_bg_1796787080279.jpg"
+        src="src/assets/images/hero_facial_treatment_bg_1796787080279.jpg"
         alt="Pasien menjalani perawatan wajah facial skincare di ruang klinik"
         class="hero-bg-img"
         referrerpolicy="no-referrer"
@@ -1496,9 +1496,9 @@
         </div>
 
         <div class="grid-2x2" id="galleryGrid">
-          <button type="button" class="gallery-card" data-gallery-cat="klinik" data-lightbox-src="/assets/gallery/gedung_innova_solo.jpg" data-lightbox-title="Tampak Depan Gedung &amp; Area Parkir" data-lightbox-caption="Lokasi Innova Skin di Jl. K.H. Samanhudi No. 78, Purwosari, Surakarta dengan area parkir kendaraan.">
+          <button type="button" class="gallery-card" data-gallery-cat="klinik" data-lightbox-src="src/assets/gallery/gedung_innova_solo.jpg" data-lightbox-title="Tampak Depan Gedung &amp; Area Parkir" data-lightbox-caption="Lokasi Innova Skin di Jl. K.H. Samanhudi No. 78, Purwosari, Surakarta dengan area parkir kendaraan.">
             <div class="gallery-thumb">
-              <img src="/assets/gallery/gedung_innova_solo.jpg" alt="Tampak depan gedung klinik Innova Skin Solo dan area parkir" referrerpolicy="no-referrer" />
+              <img src="src/assets/gallery/gedung_innova_solo.jpg" alt="Tampak depan gedung klinik Innova Skin Solo dan area parkir" referrerpolicy="no-referrer" />
             </div>
             <div class="gallery-caption">
               <h3 class="gallery-title">Gedung &amp; Parkir Klinik</h3>
@@ -1506,9 +1506,9 @@
             </div>
           </button>
 
-          <button type="button" class="gallery-card" data-gallery-cat="klinik" data-lightbox-src="/assets/gallery/ruang_tunggu_innova.jpg" data-lightbox-title="Ruang Tunggu Utama Innova Skin" data-lightbox-caption="Area tunggu pasien ber-AC dengan sofa putih, bangku hijau khas klinik, serta informasi produk serum.">
+          <button type="button" class="gallery-card" data-gallery-cat="klinik" data-lightbox-src="src/assets/gallery/ruang_tunggu_innova.jpg" data-lightbox-title="Ruang Tunggu Utama Innova Skin" data-lightbox-caption="Area tunggu pasien ber-AC dengan sofa putih, bangku hijau khas klinik, serta informasi produk serum.">
             <div class="gallery-thumb">
-              <img src="/assets/gallery/ruang_tunggu_innova.jpg" alt="Interior ruang tunggu utama Innova Skin dengan papan logo kayu" referrerpolicy="no-referrer" />
+              <img src="src/assets/gallery/ruang_tunggu_innova.jpg" alt="Interior ruang tunggu utama Innova Skin dengan papan logo kayu" referrerpolicy="no-referrer" />
             </div>
             <div class="gallery-caption">
               <h3 class="gallery-title">Ruang Tunggu Utama</h3>
@@ -1516,9 +1516,9 @@
             </div>
           </button>
 
-          <button type="button" class="gallery-card" data-gallery-cat="klinik" data-lightbox-src="/assets/gallery/loket_pendaftaran.jpg" data-lightbox-title="Loket Pendaftaran &amp; Customer Service" data-lightbox-caption="Area meja penerimaan pasien dan akses menuju ruang pemeriksaan klinik.">
+          <button type="button" class="gallery-card" data-gallery-cat="klinik" data-lightbox-src="src/assets/gallery/loket_pendaftaran.jpg" data-lightbox-title="Loket Pendaftaran &amp; Customer Service" data-lightbox-caption="Area meja penerimaan pasien dan akses menuju ruang pemeriksaan klinik.">
             <div class="gallery-thumb">
-              <img src="/assets/gallery/loket_pendaftaran.jpg" alt="Loket pendaftaran customer service di dalam klinik Innova Skin" referrerpolicy="no-referrer" />
+              <img src="src/assets/gallery/loket_pendaftaran.jpg" alt="Loket pendaftaran customer service di dalam klinik Innova Skin" referrerpolicy="no-referrer" />
             </div>
             <div class="gallery-caption">
               <h3 class="gallery-title">Loket Pendaftaran CS</h3>
@@ -1526,9 +1526,9 @@
             </div>
           </button>
 
-          <button type="button" class="gallery-card" data-gallery-cat="produk" data-lightbox-src="/assets/gallery/produk_innova_skin.jpg" data-lightbox-title="Produk Perawatan &amp; Kemasan Peeling Treatment" data-lightbox-caption="Rangkaian botol pembersih, pot krim berlabel Innova Skin, handuk, dan kemasan Peeling Treatment.">
+          <button type="button" class="gallery-card" data-gallery-cat="produk" data-lightbox-src="src/assets/gallery/produk_innova_skin.jpg" data-lightbox-title="Produk Perawatan &amp; Kemasan Peeling Treatment" data-lightbox-caption="Rangkaian botol pembersih, pot krim berlabel Innova Skin, handuk, dan kemasan Peeling Treatment.">
             <div class="gallery-thumb gallery-thumb-contain">
-              <img src="/assets/gallery/produk_innova_skin.jpg" alt="Paket produk perawatan kulit Innova Skin dan kemasan peeling treatment" referrerpolicy="no-referrer" />
+              <img src="src/assets/gallery/produk_innova_skin.jpg" alt="Paket produk perawatan kulit Innova Skin dan kemasan peeling treatment" referrerpolicy="no-referrer" />
             </div>
             <div class="gallery-caption">
               <h3 class="gallery-title">Produk &amp; Apotek Innova</h3>
@@ -2009,7 +2009,8 @@
       document.querySelectorAll('[data-lightbox-src]').forEach(function (trigger) {
         trigger.addEventListener('click', function () {
           if (!lightbox || !lightboxImg) return;
-          var src = trigger.getAttribute('data-lightbox-src');
+          var imgChild = trigger.querySelector('img');
+          var src = (imgChild && imgChild.getAttribute('src')) || trigger.getAttribute('data-lightbox-src');
           var title = trigger.getAttribute('data-lightbox-title') || 'Pratinjau Foto';
           var caption = trigger.getAttribute('data-lightbox-caption') || '';
 
