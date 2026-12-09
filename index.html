@@ -1,0 +1,1935 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Innova Skin Dermatologic &amp; Aesthetic Skin Care — Surakarta</title>
+  <meta name="description" content="Klinik perawatan kulit spesialis dermatologi dan estetika oleh Dr. dr. Nugrohoaji D, SpKK(K) di Jl. K.H. Samanhudi No. 78, Purwosari, Surakarta." />
+  <meta property="og:title" content="Innova Skin Dermatologic &amp; Aesthetic Skin Care — Surakarta" />
+  <meta property="og:description" content="Konsultasi dokter spesialis kulit, perawatan wajah klinis, dan Apotek Innova di Laweyan, Surakarta. Rating 4,8 dari 1.101 ulasan." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231E6343'/%3E%3Cpath d='M16 7c-3.5 3.8-5.5 7.4-5.5 11a5.5 5.5 0 0 0 11 0c0-3.6-2-7.2-5.5-11z' fill='%23FAF9F6'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F2F3EE;
+      --bg-stone: #ECE9E2;
+      --text-primary: #17201B;
+      --text-secondary: #46534C;
+      --text-muted: #6A756E;
+      --accent: #1E6343;
+      --accent-hover: #154A31;
+      --accent-soft: #EDF4F0;
+      --border-hairline: #E3E2DC;
+      --border-strong: #CBD0C8;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --container: 1120px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-primary);
+      background-color: var(--bg-canvas);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-inline: 32px;
+      }
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Teks rata kanan-kiri (mobile-first) untuk keterbacaan paragraf */
+    .text-justify {
+      text-align: justify;
+      text-justify: inter-word;
+      text-align-last: left;
+      hyphens: auto;
+    }
+
+    /* Header 3-Zona (Mobile-first, <= 15% sticky height) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(250, 249, 246, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      height: 60px;
+    }
+
+    @media (min-width: 900px) {
+      .header-inner {
+        height: 66px;
+        gap: 32px;
+      }
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .main-nav {
+      display: none;
+      align-items: center;
+      gap: 28px;
+    }
+
+    @media (min-width: 900px) {
+      .main-nav {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 6px 0;
+      position: relative;
+      transition: color 180ms var(--ease-out);
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 1.5px;
+      background-color: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 200ms var(--ease-out);
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .header-action-zone {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-subtle);
+      border-color: var(--text-secondary);
+    }
+
+    .btn-hero-light {
+      background-color: #FFFFFF;
+      color: var(--text-primary);
+    }
+
+    .btn-hero-light:hover {
+      background-color: #EEF3EF;
+    }
+
+    .btn-hero-outline {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.42);
+      backdrop-filter: blur(6px);
+    }
+
+    .btn-hero-outline:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-compact {
+      min-height: 40px;
+      padding: 9px 16px;
+      font-size: 13.5px;
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    @media (min-width: 900px) {
+      .mobile-menu-btn {
+        display: none;
+      }
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      padding: 10px 18px 18px;
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mobile-drawer-links a {
+      display: flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 10px 4px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .mobile-drawer-links a:last-child {
+      border-bottom: none;
+    }
+
+    /* Hero dengan Latar Belakang Facial Skincare / Perawatan */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background-color: #1A241E;
+      color: #FFFFFF;
+      padding: 56px 0 48px;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding: 88px 0 72px;
+      }
+    }
+
+    .hero-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      z-index: 0;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        180deg,
+        rgba(19, 28, 23, 0.84) 0%,
+        rgba(19, 28, 23, 0.72) 55%,
+        rgba(19, 28, 23, 0.86) 100%
+      );
+    }
+
+    @media (min-width: 900px) {
+      .hero-scrim {
+        background: linear-gradient(
+          98deg,
+          rgba(19, 28, 23, 0.90) 0%,
+          rgba(19, 28, 23, 0.76) 52%,
+          rgba(19, 28, 23, 0.42) 100%
+        );
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      font-size: 13px;
+      color: #D1DDD5;
+      margin-bottom: 14px;
+    }
+
+    .hero-meta strong {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.95rem, 4vw, 3.1rem);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      margin: 0 0 16px 0;
+      text-wrap: balance;
+    }
+
+    .hero-lead {
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: #E7EEEA;
+      margin: 0 0 26px 0;
+      max-width: 52ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 480px) {
+      .hero-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+    }
+
+    /* Section Spacing (Mobile-first) */
+    .section {
+      padding: 48px 0;
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding: 72px 0;
+      }
+    }
+
+    .section-alt {
+      background-color: var(--bg-subtle);
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-header {
+      max-width: 640px;
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .section-header {
+        margin-bottom: 36px;
+      }
+    }
+
+    .section-kicker {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 2.8vw, 2.2rem);
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin: 0 0 10px 0;
+      text-wrap: balance;
+    }
+
+    .section-desc {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    /* Sistem Grid 2x2 Universal (Mobile 1 kolom -> Tablet/Desktop 2x2) */
+    .grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2x2 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+    }
+
+    /* Ringkasan Fakta Klinik 2x2 */
+    .facts-section {
+      padding: 28px 0 0;
+      margin-top: -24px;
+      position: relative;
+      z-index: 3;
+    }
+
+    @media (min-width: 768px) {
+      .facts-section {
+        margin-top: -36px;
+      }
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .facts-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .fact-cell {
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .fact-cell:last-child {
+      border-bottom: none;
+    }
+
+    @media (min-width: 640px) {
+      .fact-cell:nth-child(odd) {
+        border-right: 1px solid var(--border-hairline);
+      }
+      .fact-cell:nth-child(3),
+      .fact-cell:nth-child(4) {
+        border-bottom: none;
+      }
+    }
+
+    .fact-label {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .fact-value {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .fact-sub {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* Cards & Typography */
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    @media (min-width: 768px) {
+      .card {
+        padding: 28px;
+      }
+    }
+
+    .card-num {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--text-primary);
+      margin: 0 0 8px 0;
+    }
+
+    .card-meta {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .card-body {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    .card-foot {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Profil Dokter 2 Kolom + Alur Kunjungan 2x2 */
+    .subsection-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 28px 0 14px 0;
+    }
+
+    /* Filter Bar (Layanan & Galeri) */
+    .section-head-row {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 860px) {
+      .section-head-row {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 32px;
+      }
+      .section-head-row .section-header {
+        margin-bottom: 0;
+      }
+    }
+
+    .filter-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      align-self: flex-start;
+    }
+
+    .section-alt .filter-bar {
+      background-color: var(--bg-surface);
+    }
+
+    .filter-btn {
+      min-height: 38px;
+      padding: 7px 14px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .filter-btn.is-active {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .service-card[hidden],
+    .gallery-card[hidden] {
+      display: none;
+    }
+
+    /* Galeri Foto Klinik 2x2 */
+    .gallery-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 180ms var(--ease-out);
+    }
+
+    .gallery-card:hover {
+      border-color: var(--accent);
+    }
+
+    .gallery-card:hover .gallery-thumb img {
+      transform: scale(1.02);
+    }
+
+    .gallery-thumb {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background-color: var(--bg-stone);
+      width: 100%;
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 320ms var(--ease-out);
+    }
+
+    .gallery-thumb-contain img {
+      object-fit: contain;
+      background-color: #2A1D13;
+    }
+
+    .gallery-caption {
+      padding: 18px 20px;
+    }
+
+    .gallery-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0 0 6px 0;
+    }
+
+    .gallery-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Ulasan Google Maps */
+    .reviews-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .rating-card {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .rating-card {
+        grid-template-columns: 0.75fr 1.25fr;
+        gap: 32px;
+      }
+    }
+
+    .rating-big {
+      font-family: var(--font-display);
+      font-size: 48px;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--text-primary);
+      margin: 0 0 8px 0;
+    }
+
+    .rating-stars {
+      color: #C78A19;
+      font-size: 17px;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+
+    .topic-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .topic-table th, .topic-table td {
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border-hairline);
+      text-align: left;
+    }
+
+    .topic-table th {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .topic-table td:last-child, .topic-table th:last-child {
+      text-align: right;
+      font-family: var(--font-mono);
+      color: var(--text-primary);
+    }
+
+    .topic-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .review-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .review-meta strong {
+      color: var(--text-primary);
+      font-size: 14.5px;
+    }
+
+    /* Lokasi & Form 2 Kolom */
+    .info-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .info-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-hairline);
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .info-list li:last-child {
+      border-bottom: none;
+    }
+
+    .info-key {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .info-val {
+      color: var(--text-primary);
+    }
+
+    .map-embed-wrap {
+      margin-top: 18px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-stone);
+    }
+
+    .map-embed-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 210px;
+      border: 0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 560px) {
+      .form-row-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+    }
+
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 13px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-size: 14.5px;
+      transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .field-textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      outline: none;
+      background-color: var(--bg-surface);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(30, 99, 67, 0.12);
+    }
+
+    .form-feedback {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      display: none;
+    }
+
+    .form-feedback.is-error {
+      display: block;
+      background-color: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #991B1B;
+    }
+
+    .form-feedback.is-success {
+      display: block;
+      background-color: var(--accent-soft);
+      border: 1px solid #B7DBC8;
+      color: #144930;
+    }
+
+    /* FAQ 2x2 */
+    .faq-item {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 4px 20px;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 0;
+      background: none;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .faq-icon {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 20px;
+      transition: transform 180ms var(--ease-out);
+    }
+
+    .faq-trigger[aria-expanded="true"] .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-panel {
+      padding: 0 0 16px 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .faq-panel[hidden] {
+      display: none;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(15, 22, 18, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox-dialog {
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-md);
+      max-width: 780px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
+    }
+
+    .lightbox-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .lightbox-close {
+      min-width: 40px;
+      min-height: 40px;
+      padding: 0 14px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lightbox-img {
+      width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+      background-color: #1A211D;
+    }
+
+    .lightbox-caption {
+      padding: 14px 18px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      padding: 40px 0 28px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1.5fr 1fr 1fr;
+      }
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-bottom {
+      padding-top: 18px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .weblike-credit a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Pemberitahuan Demo WEBLIKE di paling bawah */
+    .demo-notice {
+      background-color: #17201B;
+      color: #E8ECE9;
+      border-top: 1px solid #2A362F;
+      padding: 14px 0;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .demo-notice-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 20px;
+    }
+
+    .demo-notice strong {
+      color: #9DD6B7;
+      font-weight: 600;
+    }
+
+    .demo-notice-link {
+      color: #D7EFE2;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body id="top">
+  <!-- Header 3-Zona -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-wordmark">Innova Skin</a>
+
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="#profil" class="nav-link">Dokter</a>
+        <a href="#layanan" class="nav-link">Layanan</a>
+        <a href="#galeri" class="nav-link">Galeri</a>
+        <a href="#ulasan" class="nav-link">Ulasan</a>
+        <a href="#lokasi" class="nav-link">Lokasi</a>
+      </nav>
+
+      <div class="header-action-zone">
+        <a href="#konsultasi" class="btn btn-primary btn-compact">Buat Jadwal</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Buka menu navigasi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <nav class="mobile-drawer-links" aria-label="Navigasi seluler">
+        <a href="#profil">Dokter &amp; Alur Kunjungan</a>
+        <a href="#layanan">Layanan &amp; Apotek</a>
+        <a href="#galeri">Galeri Foto Klinik</a>
+        <a href="#ulasan">Ulasan Pasien</a>
+        <a href="#lokasi">Lokasi &amp; Jadwal</a>
+        <a href="#faq">Pertanyaan Umum</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero dengan Latar Belakang Facial Skincare / Perawatan -->
+    <section class="hero">
+      <img
+        src="/src/assets/images/hero_facial_treatment_bg_1796787080279.jpg"
+        alt="Pasien menjalani perawatan wajah facial skincare di ruang klinik"
+        class="hero-bg-img"
+        referrerpolicy="no-referrer"
+        onerror="this.style.display='none'"
+      />
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-meta">
+            <span>Purwosari, Surakarta</span>
+            <span aria-hidden="true">·</span>
+            <span>Klinik Kulit Spesialis</span>
+            <span aria-hidden="true">·</span>
+            <strong class="tabular-nums">4,8 ★ (1.101 Ulasan)</strong>
+          </div>
+
+          <h1 class="hero-title">Perawatan kulit medis dan estetika oleh dokter spesialis.</h1>
+
+          <p class="hero-lead text-justify">
+            Innova Skin Dermatologic &amp; Aesthetic Skin Care melayani konsultasi kesehatan kulit, tindakan perawatan wajah, dan Apotek Innova di Jl. K.H. Samanhudi No. 78, Laweyan, Solo.
+          </p>
+
+          <div class="hero-actions">
+            <a href="https://wa.me/6281575182682?text=Halo%20Innova%20Skin%20Solo%2C%20saya%20ingin%20menanyakan%20jadwal%20konsultasi%20dokter%20dan%20informasi%20antrian." target="_blank" rel="noopener noreferrer" class="btn btn-hero-light">
+              Hubungi 0815-7518-2682
+            </a>
+            <a href="#galeri" class="btn btn-hero-outline">Lihat Galeri Klinik</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ringkasan Fakta Klinik 2x2 -->
+    <section class="facts-section" aria-label="Ringkasan informasi klinik">
+      <div class="container">
+        <div class="facts-grid">
+          <div class="fact-cell">
+            <div class="fact-label">Dokter Penanggung Jawab</div>
+            <div class="fact-value">Dr. dr. Nugrohoaji D, SpKK(K)</div>
+            <div class="fact-sub">M.Kes, FINSDV, FAADV · bersama dr. Rani</div>
+          </div>
+          <div class="fact-cell">
+            <div class="fact-label">Jam Operasional</div>
+            <div class="fact-value tabular-nums">Buka hingga 19.00 WIB</div>
+            <div class="fact-sub">Jadwal harian sesuai konfirmasi klinik</div>
+          </div>
+          <div class="fact-cell">
+            <div class="fact-label">Pembayaran &amp; Apotek</div>
+            <div class="fact-value">Debit, Kredit &amp; NFC</div>
+            <div class="fact-sub">Terintegrasi langsung dengan Apotek Innova</div>
+          </div>
+          <div class="fact-cell">
+            <div class="fact-label">Reputasi Pasien</div>
+            <div class="fact-value tabular-nums">4,8 ★ (1.101 ulasan)</div>
+            <div class="fact-sub">Penilaian publik di Google Maps Surakarta</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dokter (2 Kolom) & Alur Kunjungan (2x2) -->
+    <section class="section section-alt" id="profil">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Dokter &amp; Alur Kunjungan</div>
+          <h2 class="section-title">Ditangani dokter spesialis dengan alur yang jelas.</h2>
+          <p class="section-desc text-justify">
+            Seluruh pemeriksaan kulit dilakukan langsung oleh dokter spesialis bersama tim perawat dan customer service sebelum pasien menebus produk perawatan di apotek klinik.
+          </p>
+        </div>
+
+        <!-- 2 Dokter Terverifikasi -->
+        <div class="grid-2x2">
+          <article class="card">
+            <div class="card-meta">Dokter Penanggung Jawab · SpKK(K)</div>
+            <h3 class="card-title">Dr. dr. Nugrohoaji D, SpKK(K), M.Kes, FINSDV, FAADV</h3>
+            <p class="card-body text-justify">
+              Dokter spesialis kulit dan kelamin konsultan yang tercantum pada profil resmi klinik sebagai penanggung jawab utama layanan dermatologi medis dan estetika.
+            </p>
+            <div class="card-foot">Jadwal praktik dikonfirmasi melalui kontak klinik.</div>
+          </article>
+
+          <article class="card">
+            <div class="card-meta">Dokter Praktik Klinik</div>
+            <h3 class="card-title">dr. Rani</h3>
+            <p class="card-body text-justify">
+              Menangani konsultasi pasien serta perawatan klinis bersama tim perawat dan bagian customer service yang ramah sebagaimana dicatat pada ulasan pasien.
+            </p>
+            <div class="card-foot">Jadwal praktik dikonfirmasi melalui kontak klinik.</div>
+          </article>
+        </div>
+
+        <!-- 4 Langkah Kunjungan 2x2 -->
+        <div class="subsection-label">Alur Kunjungan di Klinik</div>
+        <div class="grid-2x2">
+          <article class="card">
+            <div class="card-num">01. Konfirmasi Jadwal</div>
+            <p class="card-body text-justify">
+              Hubungi nomor klinik terlebih dahulu untuk menanyakan jadwal praktik dokter serta situasi antrean saat jam ramai.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-num">02. Nomor Antrian &amp; CS</div>
+            <p class="card-body text-justify">
+              Setibanya di klinik, ambil nomor antrian di ruang tunggu dan lakukan pendaftaran singkat melalui loket customer service.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-num">03. Pemeriksaan &amp; Treatment</div>
+            <p class="card-body text-justify">
+              Pasien berkonsultasi di ruang periksa dokter atau menjalani tindakan perawatan kulit di ruang treatment yang bersih.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-num">04. Apotek &amp; Pembayaran</div>
+            <p class="card-body text-justify">
+              Tebus produk perawatan sesuai arahan dokter di Apotek Innova dengan pilihan pembayaran tunai, debit, kredit, atau NFC.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Layanan & Produk (2x2 dengan Filter) -->
+    <section class="section" id="layanan">
+      <div class="container">
+        <div class="section-head-row">
+          <div class="section-header">
+            <div class="section-kicker">Layanan &amp; Fasilitas</div>
+            <h2 class="section-title">Ringkasan layanan utama klinik.</h2>
+            <p class="section-desc text-justify">
+              Empat pilar layanan disusun berdasarkan informasi terverifikasi dari profil klinik dan pengalaman pasien.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter kategori layanan">
+            <button type="button" class="filter-btn is-active" data-filter="semua" role="tab" aria-selected="true">Semua</button>
+            <button type="button" class="filter-btn" data-filter="medis" role="tab" aria-selected="false">Medis</button>
+            <button type="button" class="filter-btn" data-filter="produk" role="tab" aria-selected="false">Apotek</button>
+            <button type="button" class="filter-btn" data-filter="fasilitas" role="tab" aria-selected="false">Fasilitas</button>
+          </div>
+        </div>
+
+        <div class="grid-2x2" id="servicesGrid">
+          <article class="card service-card" data-category="medis">
+            <div>
+              <div class="card-num">01. Konsultasi Spesialis</div>
+              <h3 class="card-title">Pemeriksaan oleh dokter SpKK(K)</h3>
+              <p class="card-body text-justify">
+                Konsultasi langsung untuk keluhan kulit medis maupun kebutuhan estetika sebelum menentukan tindakan atau pemilihan krim harian.
+              </p>
+            </div>
+            <div class="card-foot">Tarif konsultasi: mengikuti konfirmasi admin klinik.</div>
+          </article>
+
+          <article class="card service-card" data-category="medis">
+            <div>
+              <div class="card-num">02. Treatment Klinis</div>
+              <h3 class="card-title">Perawatan wajah &amp; peeling</h3>
+              <p class="card-body text-justify">
+                Tindakan perawatan wajah termasuk peeling treatment di ruang tindakan terpisah yang dijaga kebersihan dan kenyamanannya.
+              </p>
+            </div>
+            <div class="card-foot">Daftar jenis treatment &amp; harga: menunggu katalog resmi.</div>
+          </article>
+
+          <article class="card service-card" data-category="produk">
+            <div>
+              <div class="card-num">03. Apotek Innova</div>
+              <h3 class="card-title">Krim &amp; serum perawatan harian</h3>
+              <p class="card-body text-justify">
+                Menyediakan rangkaian produk perawatan berlabel Innova Skin serta lini serum dermatologis yang disesuaikan dengan kebutuhan kulit pasien.
+              </p>
+            </div>
+            <div class="card-foot">Katalog lengkap &amp; harga: menunggu konfirmasi pemilik.</div>
+          </article>
+
+          <article class="card service-card" data-category="fasilitas">
+            <div>
+              <div class="card-num">04. Fasilitas Pasien</div>
+              <h3 class="card-title">Pembayaran nontunai &amp; ruang tunggu</h3>
+              <p class="card-body text-justify">
+                Mendukung pembayaran Kartu Debit, Kartu Kredit, dan NFC seluler. Tersedia toilet dan parkir di halaman depan klinik.
+              </p>
+            </div>
+            <div class="card-foot">Akses khusus kursi roda terdata belum tersedia di Maps.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Galeri Gambar dari Foto yang Diupload (2x2 + Filter + Lightbox) -->
+    <section class="section section-alt" id="galeri">
+      <div class="container">
+        <div class="section-head-row">
+          <div class="section-header">
+            <div class="section-kicker">Galeri Foto Klinik</div>
+            <h2 class="section-title">Dokumentasi area klinik dan produk perawatan.</h2>
+            <p class="section-desc text-justify">
+              Foto diambil dari referensi Google Maps yang Anda lampirkan. Klik gambar untuk melihat tampilan lebih besar, dan pastikan izin penggunaan foto dikonfirmasi bersama pemilik klinik.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter galeri foto">
+            <button type="button" class="filter-btn is-active" data-gallery-filter="semua" role="tab" aria-selected="true">Semua Foto</button>
+            <button type="button" class="filter-btn" data-gallery-filter="klinik" role="tab" aria-selected="false">Area Klinik</button>
+            <button type="button" class="filter-btn" data-gallery-filter="produk" role="tab" aria-selected="false">Produk &amp; Apotek</button>
+          </div>
+        </div>
+
+        <div class="grid-2x2" id="galleryGrid">
+          <button type="button" class="gallery-card" data-gallery-cat="klinik" data-lightbox-src="/assets/gallery/gedung_innova_solo.jpg" data-lightbox-title="Tampak Depan Gedung &amp; Area Parkir" data-lightbox-caption="Lokasi Innova Skin di Jl. K.H. Samanhudi No. 78, Purwosari, Surakarta dengan area parkir kendaraan.">
+            <div class="gallery-thumb">
+              <img src="/assets/gallery/gedung_innova_solo.jpg" alt="Tampak depan gedung klinik Innova Skin Solo dan area parkir" referrerpolicy="no-referrer" />
+            </div>
+            <div class="gallery-caption">
+              <h3 class="gallery-title">Gedung &amp; Parkir Klinik</h3>
+              <p class="gallery-desc text-justify">Tampak luar gedung dua lantai di Jl. K.H. Samanhudi No. 78 beserta area parkir mobil dan motor.</p>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-card" data-gallery-cat="klinik" data-lightbox-src="/assets/gallery/ruang_tunggu_innova.jpg" data-lightbox-title="Ruang Tunggu Utama Innova Skin" data-lightbox-caption="Area tunggu pasien ber-AC dengan sofa putih, bangku hijau khas klinik, serta informasi produk serum.">
+            <div class="gallery-thumb">
+              <img src="/assets/gallery/ruang_tunggu_innova.jpg" alt="Interior ruang tunggu utama Innova Skin dengan papan logo kayu" referrerpolicy="no-referrer" />
+            </div>
+            <div class="gallery-caption">
+              <h3 class="gallery-title">Ruang Tunggu Utama</h3>
+              <p class="gallery-desc text-justify">Interior ruang tunggu lengkap dengan papan nama Innova Skin, sofa nyaman, dan informasi produk.</p>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-card" data-gallery-cat="klinik" data-lightbox-src="/assets/gallery/loket_pendaftaran.jpg" data-lightbox-title="Loket Pendaftaran &amp; Customer Service" data-lightbox-caption="Area meja penerimaan pasien dan akses menuju ruang pemeriksaan klinik.">
+            <div class="gallery-thumb">
+              <img src="/assets/gallery/loket_pendaftaran.jpg" alt="Loket pendaftaran customer service di dalam klinik Innova Skin" referrerpolicy="no-referrer" />
+            </div>
+            <div class="gallery-caption">
+              <h3 class="gallery-title">Loket Pendaftaran CS</h3>
+              <p class="gallery-desc text-justify">Meja customer service untuk registrasi antrean pasien sebelum memasuki ruang periksa dokter.</p>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-card" data-gallery-cat="produk" data-lightbox-src="/assets/gallery/produk_innova_skin.jpg" data-lightbox-title="Produk Perawatan &amp; Kemasan Peeling Treatment" data-lightbox-caption="Rangkaian botol pembersih, pot krim berlabel Innova Skin, handuk, dan kemasan Peeling Treatment.">
+            <div class="gallery-thumb gallery-thumb-contain">
+              <img src="/assets/gallery/produk_innova_skin.jpg" alt="Paket produk perawatan kulit Innova Skin dan kemasan peeling treatment" referrerpolicy="no-referrer" />
+            </div>
+            <div class="gallery-caption">
+              <h3 class="gallery-title">Produk &amp; Apotek Innova</h3>
+              <p class="gallery-desc text-justify">Rangkaian krim perawatan harian, pembersih wajah, serta paket peeling treatment berlabel Innova Skin.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ulasan Pasien (Ringkasan + 2 Ulasan Sejajar) -->
+    <section class="section" id="ulasan">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Ulasan Pasien</div>
+          <h2 class="section-title">Dipercaya oleh 1.101 ulasan dengan rating 4,8.</h2>
+          <p class="section-desc text-justify">
+            Kutipan di bawah merupakan ulasan publik asli dari profil Google Maps Innova Skin Surakarta tanpa penambahan maupun pengubahan isi pesan.
+          </p>
+        </div>
+
+        <div class="reviews-stack">
+          <div class="card rating-card">
+            <div>
+              <div class="rating-big tabular-nums">4,8</div>
+              <div class="rating-stars" aria-label="Rating 4,8 dari 5 bintang">★★★★★</div>
+              <div style="font-size: 14px; color: var(--text-secondary);">
+                Berdasarkan <strong class="tabular-nums" style="color: var(--text-primary);">1.101 ulasan</strong> Google Maps
+              </div>
+            </div>
+
+            <table class="topic-table" aria-label="Topik yang paling sering disebut pasien">
+              <thead>
+                <tr>
+                  <th>Topik Paling Sering Disebut</th>
+                  <th>Sebutan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Cream perawatan</td><td>83</td></tr>
+                <tr><td>Harga</td><td>22</td></tr>
+                <tr><td>Dokter spesialis</td><td>18</td></tr>
+                <tr><td>Produk klinik</td><td>15</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid-2x2">
+            <article class="card">
+              <div class="review-meta">
+                <strong>Zola Gita</strong> · 5 ★ · 2 bulan lalu · Google Maps
+              </div>
+              <p class="card-body text-justify">
+                “Saya pasien langganan di Innova Skin, dr. Nugroho dan dr. Rani menangani saya dengan sangat profesional, perawat juga sangat helpful sekali, bagian cs ramah. Ruang pemeriksa dan ruang treatment nyaman dan bersih. Bener2 puas treatment di Innova Skin. Sukses terus Innova Skin ❤️”
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="review-meta">
+                <strong>arisna tiara</strong> · 5 ★ · Setahun lalu · Google Maps
+              </div>
+              <p class="card-body text-justify">
+                “sudah pakai cream disini 2tahunan alhamdulillah selalu cocok,selalu glowing apalagi kalau rajin treatment,walau kadang antri maklum pasiennya banyak,dokternya ramah asyik buat konsultasi,harga creamnya juga terjangkau lho gak usah pakai bedak aja udah glowing banget..suka deh..makasih ya innovaskin sukses terus😊 ...”
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lokasi & Simulasi Permintaan Jadwal (2 Kolom) -->
+    <section class="section section-alt" id="lokasi">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Lokasi &amp; Kunjungan</div>
+          <h2 class="section-title">Alamat klinik dan form pertanyaan jadwal.</h2>
+          <p class="section-desc text-justify">
+            Gunakan peta di bawah untuk petunjuk arah ke Jl. K.H. Samanhudi No. 78 atau siapkan pesan pertanyaan jadwal sebelum berkunjung.
+          </p>
+        </div>
+
+        <div class="grid-2x2">
+          <div class="card">
+            <h3 class="card-title" style="font-size: 21px; margin-bottom: 12px;">Informasi Lokasi &amp; Kontak</h3>
+            <ul class="info-list">
+              <li>
+                <span class="info-key">Alamat</span>
+                <span class="info-val">Jl. K.H. Samanhudi No. 78, Purwosari, Laweyan, Surakarta 57154</span>
+              </li>
+              <li>
+                <span class="info-key">Plus Code</span>
+                <span class="info-val tabular-nums">CQMX+4W Purwosari, Kota Surakarta</span>
+              </li>
+              <li>
+                <span class="info-key">Telepon</span>
+                <span class="info-val">
+                  <a href="tel:+6281575182682" style="color: var(--accent); font-weight: 600; text-decoration: underline;" class="tabular-nums">0815-7518-2682</a>
+                </span>
+              </li>
+              <li>
+                <span class="info-key">Jam Tutup</span>
+                <span class="info-val">Pukul 19.00 WIB (jam buka harian sesuai konfirmasi klinik)</span>
+              </li>
+              <li>
+                <span class="info-key">Pembayaran</span>
+                <span class="info-val">Kartu Debit, Kartu Kredit, NFC Seluler</span>
+              </li>
+              <li>
+                <span class="info-key">Fasilitas</span>
+                <span class="info-val">Toilet tersedia · Parkir di depan klinik</span>
+              </li>
+            </ul>
+
+            <div class="map-embed-wrap">
+              <iframe
+                title="Peta lokasi Innova Skin Surakarta"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=-7.5672185,110.7637982&hl=id&z=16&output=embed">
+              </iframe>
+            </div>
+
+            <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;">
+              <a href="https://www.google.com/maps/search/?api=1&query=Innova+Skin+Dermatologic+Aesthetic+Skin+Care+Jl.+K.H.+Samanhudi+No.78+Surakarta" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-compact">
+                Buka Google Maps
+              </a>
+              <a href="tel:+6281575182682" class="btn btn-secondary btn-compact">
+                Telepon Klinik
+              </a>
+            </div>
+          </div>
+
+          <div class="card" id="konsultasi">
+            <h3 class="card-title" style="font-size: 21px; margin-bottom: 6px;">Kirim Pertanyaan Jadwal</h3>
+            <p class="card-body text-justify" style="margin-bottom: 18px;">
+              Isi formulir singkat ini untuk menyusun pesan pertanyaan jadwal yang siap diteruskan melalui WhatsApp atau telepon klinik.
+            </p>
+
+            <form id="bookingForm" novalidate>
+              <div class="form-grid">
+                <div class="form-row-2">
+                  <div>
+                    <label class="field-label" for="patientName">Nama Pasien</label>
+                    <input class="field-input" type="text" id="patientName" name="patientName" placeholder="Nama lengkap" required />
+                  </div>
+
+                  <div>
+                    <label class="field-label" for="patientPhone">No. HP / WhatsApp</label>
+                    <input class="field-input" type="tel" id="patientPhone" name="patientPhone" placeholder="0812xxxxxxxx" required />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="field-label" for="visitPurpose">Keperluan</label>
+                  <select class="field-select" id="visitPurpose" name="visitPurpose" required>
+                    <option value="">Pilih keperluan kunjungan...</option>
+                    <option value="Konsultasi Dokter Spesialis Kulit">Konsultasi Dokter Spesialis Kulit</option>
+                    <option value="Kontrol & Tebus Krim Apotek Innova">Kontrol &amp; Tebus Produk Apotek Innova</option>
+                    <option value="Tanya Jadwal & Antrian Treatment">Informasi Jadwal &amp; Antrian Treatment</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="field-label" for="preferredDay">Rencana Waktu Kunjungan</label>
+                  <input class="field-input" type="text" id="preferredDay" name="preferredDay" placeholder="Contoh: Kamis pukul 15.00 WIB" />
+                </div>
+
+                <div>
+                  <label class="field-label" for="patientNote">Catatan (Opsional)</label>
+                  <textarea class="field-textarea" id="patientNote" name="patientNote" placeholder="Contoh: Ingin konsultasi dengan dr. Nugroho atau dr. Rani."></textarea>
+                </div>
+
+                <div>
+                  <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    Siapkan Pesan Kunjungan
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ (2x2) -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Pertanyaan Umum</div>
+          <h2 class="section-title">Informasi praktis sebelum berkunjung.</h2>
+          <p class="section-desc text-justify">
+            Jawaban singkat mengenai alamat, cara pengecekan antrean, metode pembayaran, serta ketersediaan daftar tarif resmi.
+          </p>
+        </div>
+
+        <div class="grid-2x2" id="faqList">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq1">
+              <span>Di mana alamat tepat Innova Skin Solo?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel text-justify" id="faq1">
+              Klinik berlokasi di Jl. K.H. Samanhudi No. 78, Purwosari, Kec. Laweyan, Kota Surakarta, Jawa Tengah 57154 dengan area parkir mobil dan motor di halaman depan.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq2">
+              <span>Bagaimana cara mengecek antrean dokter?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel text-justify" id="faq2">
+              Anda dapat menghubungi 0815-7518-2682 terlebih dahulu untuk menanyakan jadwal praktik dokter serta kondisi antrean di ruang tunggu sebelum berangkat.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq3">
+              <span>Metode pembayaran apa yang tersedia?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel text-justify" id="faq3" hidden>
+              Berdasarkan data Google Maps, klinik menerima pembayaran melalui Kartu Debit, Kartu Kredit, serta pembayaran seluler menggunakan NFC.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq4">
+              <span>Di mana daftar tarif treatment lengkapnya?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel text-justify" id="faq4" hidden>
+              Daftar lengkap jenis treatment, produk apotek, serta rincian biaya akan ditampilkan secara resmi setelah mendapat konfirmasi langsung dari pengelola klinik.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Innova Skin Dermatologic &amp; Aesthetic</div>
+          <p class="text-justify" style="margin: 0; max-width: 40ch;">
+            Jl. K.H. Samanhudi No. 78, Purwosari, Kec. Laweyan, Kota Surakarta, Jawa Tengah 57154 · Telp: 0815-7518-2682
+          </p>
+        </div>
+
+        <div>
+          <strong style="display: block; color: var(--text-primary); margin-bottom: 10px;">Navigasi</strong>
+          <div class="footer-links">
+            <a href="#profil">Dokter &amp; Alur</a>
+            <a href="#layanan">Layanan &amp; Apotek</a>
+            <a href="#galeri">Galeri Foto</a>
+            <a href="#lokasi">Lokasi &amp; Jadwal</a>
+          </div>
+        </div>
+
+        <div>
+          <strong style="display: block; color: var(--text-primary); margin-bottom: 10px;">Sumber Informasi</strong>
+          <p class="text-justify" style="margin: 0;">
+            Materi teks, alamat, ulasan, dan foto galeri bersumber dari data publik Google Maps yang disertakan untuk keperluan demonstrasi.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Innova Skin Dermatologic &amp; Aesthetic Skin Care — Konsep Demonstrasi</span>
+        <span class="weblike-credit">
+          Website Demo by WEBLIKE · <a href="https://weblike.my.id" target="_blank" rel="noopener noreferrer">https://weblike.my.id</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Pemberitahuan Website Demo WEBLIKE (paling bawah) -->
+  <div class="demo-notice" role="region" aria-label="Pemberitahuan Website Demo">
+    <div class="container demo-notice-inner">
+      <span>
+        <strong>WEBSITE DEMO</strong> — Ini merupakan contoh konsep website yang dibuat oleh WEBLIKE. Konten, desain, dan fitur dapat disesuaikan dengan kebutuhan pemilik bisnis.
+      </span>
+      <a href="https://weblike.my.id" target="_blank" rel="noopener noreferrer" class="demo-notice-link">weblike.my.id</a>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-dialog">
+      <div class="lightbox-top">
+        <strong id="lightboxTitle" style="font-size: 15px; color: var(--text-primary);">Pratinjau Foto</strong>
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Tutup pratinjau">Tutup</button>
+      </div>
+      <img class="lightbox-img" id="lightboxImg" src="" alt="" referrerpolicy="no-referrer" />
+      <div class="lightbox-caption text-justify" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Mobile navigation drawer
+      var mobileBtn = document.getElementById('mobileMenuBtn');
+      var mobileDrawer = document.getElementById('mobileDrawer');
+
+      if (mobileBtn && mobileDrawer) {
+        mobileBtn.addEventListener('click', function () {
+          var isOpen = mobileDrawer.classList.toggle('is-open');
+          mobileBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+
+        mobileDrawer.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileDrawer.classList.remove('is-open');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // 2. Service category filter (2x2 grid)
+      var serviceButtons = document.querySelectorAll('[data-filter]');
+      var serviceCards = document.querySelectorAll('.service-card');
+
+      serviceButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var selected = btn.getAttribute('data-filter');
+
+          serviceButtons.forEach(function (item) {
+            var active = item === btn;
+            item.classList.toggle('is-active', active);
+            item.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+
+          serviceCards.forEach(function (card) {
+            var category = card.getAttribute('data-category');
+            card.hidden = !(selected === 'semua' || category === selected);
+          });
+        });
+      });
+
+      // 3. Gallery category filter (2x2 uploaded photos)
+      var galleryButtons = document.querySelectorAll('[data-gallery-filter]');
+      var galleryCards = document.querySelectorAll('.gallery-card');
+
+      galleryButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var selected = btn.getAttribute('data-gallery-filter');
+
+          galleryButtons.forEach(function (item) {
+            var active = item === btn;
+            item.classList.toggle('is-active', active);
+            item.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+
+          galleryCards.forEach(function (card) {
+            var cat = card.getAttribute('data-gallery-cat');
+            card.hidden = !(selected === 'semua' || cat === selected);
+          });
+        });
+      });
+
+      // 4. FAQ Accordion
+      var faqTriggers = document.querySelectorAll('.faq-trigger');
+
+      faqTriggers.forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          var panelId = trigger.getAttribute('aria-controls');
+          var panel = document.getElementById(panelId);
+          var isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+
+          trigger.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
+          if (panel) {
+            panel.hidden = isExpanded;
+          }
+        });
+      });
+
+      // 5. Gallery Lightbox
+      var lightbox = document.getElementById('lightbox');
+      var lightboxImg = document.getElementById('lightboxImg');
+      var lightboxTitle = document.getElementById('lightboxTitle');
+      var lightboxCaption = document.getElementById('lightboxCaption');
+      var lightboxClose = document.getElementById('lightboxClose');
+
+      function closeLightbox() {
+        if (!lightbox) return;
+        lightbox.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-lightbox-src]').forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          if (!lightbox || !lightboxImg) return;
+          var src = trigger.getAttribute('data-lightbox-src');
+          var title = trigger.getAttribute('data-lightbox-title') || 'Pratinjau Foto';
+          var caption = trigger.getAttribute('data-lightbox-caption') || '';
+
+          lightboxImg.src = src;
+          lightboxImg.alt = title;
+          if (lightboxTitle) lightboxTitle.textContent = title;
+          if (lightboxCaption) lightboxCaption.textContent = caption;
+
+          lightbox.classList.add('is-open');
+          document.body.style.overflow = 'hidden';
+          if (lightboxClose) lightboxClose.focus();
+        });
+      });
+
+      if (lightboxClose) {
+        lightboxClose.addEventListener('click', closeLightbox);
+      }
+
+      if (lightbox) {
+        lightbox.addEventListener('click', function (e) {
+          if (e.target === lightbox) {
+            closeLightbox();
+          }
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeLightbox();
+        }
+      });
+
+      // 6. Booking Simulation Form
+      var bookingForm = document.getElementById('bookingForm');
+      var formFeedback = document.getElementById('formFeedback');
+
+      if (bookingForm && formFeedback) {
+        bookingForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          var name = document.getElementById('patientName').value.trim();
+          var phone = document.getElementById('patientPhone').value.trim();
+          var purpose = document.getElementById('visitPurpose').value;
+          var preferredDay = document.getElementById('preferredDay').value.trim();
+          var note = document.getElementById('patientNote').value.trim();
+
+          var digitsOnly = phone.replace(/\D/g, '');
+
+          if (!name || name.length < 2) {
+            formFeedback.className = 'form-feedback is-error';
+            formFeedback.textContent = 'Mohon isi nama pasien terlebih dahulu.';
+            return;
+          }
+
+          if (digitsOnly.length < 9) {
+            formFeedback.className = 'form-feedback is-error';
+            formFeedback.textContent = 'Mohon isi nomor telepon/WhatsApp yang valid.';
+            return;
+          }
+
+          if (!purpose) {
+            formFeedback.className = 'form-feedback is-error';
+            formFeedback.textContent = 'Mohon pilih keperluan kunjungan Anda.';
+            return;
+          }
+
+          var messageParts = [
+            'Halo Innova Skin Solo,',
+            'Saya ' + name + ' (' + phone + ') ingin menanyakan jadwal kunjungan:',
+            '- Keperluan: ' + purpose
+          ];
+          if (preferredDay) {
+            messageParts.push('- Rencana waktu: ' + preferredDay);
+          }
+          if (note) {
+            messageParts.push('- Catatan: ' + note);
+          }
+
+          var fullMessage = messageParts.join('\n');
+          var waHref = 'https://wa.me/6281575182682?text=' + encodeURIComponent(fullMessage);
+
+          formFeedback.className = 'form-feedback is-success';
+          formFeedback.innerHTML = '';
+
+          var titleEl = document.createElement('strong');
+          titleEl.style.display = 'block';
+          titleEl.style.marginBottom = '6px';
+          titleEl.textContent = 'Pesan kunjungan siap dikirim (simulasi demo).';
+          formFeedback.appendChild(titleEl);
+
+          var summaryEl = document.createElement('p');
+          summaryEl.style.margin = '0 0 12px 0';
+          summaryEl.textContent = 'Pesan untuk ' + purpose + ' atas nama ' + name + ' siap diteruskan ke 0815-7518-2682.';
+          formFeedback.appendChild(summaryEl);
+
+          var actionRow = document.createElement('div');
+          actionRow.style.display = 'flex';
+          actionRow.style.flexWrap = 'wrap';
+          actionRow.style.gap = '10px';
+
+          var waLink = document.createElement('a');
+          waLink.href = waHref;
+          waLink.target = '_blank';
+          waLink.rel = 'noopener noreferrer';
+          waLink.className = 'btn btn-primary btn-compact';
+          waLink.textContent = 'Kirim via WhatsApp';
+          actionRow.appendChild(waLink);
+
+          var telLink = document.createElement('a');
+          telLink.href = 'tel:+6281575182682';
+          telLink.className = 'btn btn-secondary btn-compact';
+          telLink.textContent = 'Telepon Klinik';
+          actionRow.appendChild(telLink);
+
+          formFeedback.appendChild(actionRow);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
